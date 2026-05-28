@@ -1,0 +1,133 @@
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict
+
+from .context import build_public_context
+from .matter import MatterState
+from .models import get_default_model
+from .parser import parse_message
+from .registry import RunRegistry
+
+
+class Orchestrator:
+    """Public showcase orchestrator with intentionally simple routing."""
+
+    def __init__(self, adapters: Dict[str, Any]):
+        self.adapters = adapters
+        self.registry = RunRegistry()
+
+    def run_demo(self, matter_dir: str, *, workflow_name: str, instruction: str, agent_id: str = "mock") -> Dict[str, Any]:
+        return self._execute(matter_dir, workflow_name=workflow_name, instruction=instruction, agent_id=agent_id)
+
+    def handle_message(
+        self,
+        matter_dir: str,
+        *,
+        message_text: str,
+        username: str = "",
+        room_id: str = "",
+        channel_name: str = "",
+    ) -> Dict[str, Any]:
+        state = MatterState(matter_dir)
+        matter = state.load_matter()
+        workflow_name = str(matter.get("workflow_name") or Path(matter_dir).name)
+        agent_id, instruction = parse_message(message_text)
+        if not agent_id:
+            agent_id = str(matter.get("default_responder") or matter.get("default_agent") or "mock")
+        instruction = instruction or "Review the latest request and respond with the public showcase workflow."
+        result = self._execute(
+            matter_dir,
+            workflow_name=workflow_name,
+            instruction=instruction,
+            agent_id=agent_id,
+            metadata={
+                "source": "rocketchat",
+                "room_id": room_id,
+                "channel_name": channel_name,
+                "username": username,
+                "message_preview": message_text[:240],
+            },
+        )
+        return {
+            **result,
+            "should_reply": bool(result["result"].get("response")),
+            "response_text": result["result"].get("response", ""),
+        }
+
+    def _execute(
+        self,
+        matter_dir: str,
+        *,
+        workflow_name: str,
+        instruction: str,
+        agent_id: str,
+        metadata: Dict[str, Any] | None = None,
+    ) -> Dict[str, Any]:
+        state = MatterState(matter_dir)
+        matter = state.load_matter()
+        settings = state.load_settings()
+        if agent_id == "agy":
+            from daemon.adapters.agy import _find_agy_binary
+            try:
+                _find_agy_binary()
+            except FileNotFoundError:
+                import logging
+                logging.getLogger("showcase.orchestrator").warning(
+                    "Google Antigravity CLI ('agy') not found on this machine. "
+                    "Gracefully falling back to 'mock' adapter for showcase purposes."
+                )
+                agent_id = "mock"
+
+        if agent_id not in self.adapters:
+            raise ValueError(f"Unsupported agent {agent_id!r} in the public showcase.")
+        adapter = self.adapters[agent_id]
+        prompt = build_public_context(matter_dir, workflow_name, instruction)
+        model = get_default_model(agent_id, settings)
+        
+        try:
+            result = adapter.start_session(
+                prompt=prompt,
+                matter_dir=matter_dir,
+                model=model,
+                workflow_name=workflow_name,
+                agent_id=agent_id,
+            )
+        except FileNotFoundError as exc:
+            if agent_id == "agy":
+                import logging
+                logging.getLogger("showcase.orchestrator").warning(
+                    f"Google Antigravity CLI ('agy') failed to start ({exc}). "
+                    "Gracefully falling back to 'mock' adapter for showcase purposes."
+                )
+                agent_id = "mock"
+                adapter = self.adapters["mock"]
+                model = get_default_model(agent_id, settings)
+                result = adapter.start_session(
+                    prompt=prompt,
+                    matter_dir=matter_dir,
+                    model=model,
+                    workflow_name=workflow_name,
+                    agent_id=agent_id,
+                )
+            else:
+                raise
+        timestamp = datetime.now(timezone.utc).isoformat()
+        event = {
+            "timestamp": timestamp,
+            "workflow_name": workflow_name,
+            "target_agent": agent_id,
+            "instruction": instruction,
+            "result_summary": result.get("response", "")[:240],
+        }
+        if metadata:
+            event.update(metadata)
+        state.append_routing_event(event)
+        output_path = Path(matter_dir) / "output.md"
+        output_path.write_text(result.get("response", ""), encoding="utf-8")
+        transcript_path = Path(matter_dir) / "transcript.json"
+        transcript_path.write_text(json.dumps(result, indent=2), encoding="utf-8")
+        self.registry.register_run(matter_dir, agent_id, {"workflow": workflow_name, "session_id": result.get("session_id", "")})
+        return {"matter": matter, "result": result, "output_path": str(output_path), "transcript_path": str(transcript_path)}

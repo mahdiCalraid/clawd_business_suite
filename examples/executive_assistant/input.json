@@ -1,0 +1,11 @@
+{
+  "today_schedule": [
+    "09:00 AM - Weekly Standup Meeting",
+    "11:00 AM - Product Architecture Review",
+    "02:00 PM - Client Operations Catch-up"
+  ],
+  "conflicts": [
+    "11:00 AM - Double booked: Product Architecture Review AND Partner Growth Sync"
+  ],
+  "draft_reply": "Hi Team, due to a calendar conflict with the Product Architecture Review at 11:00 AM, I recommend rescheduling the Partner Growth Sync to 03:30 PM today. Let me know if that works!"
+}

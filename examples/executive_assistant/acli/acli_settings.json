@@ -1,0 +1,21 @@
+{
+  "conversation_context_messages": 12,
+  "agent_models": {
+    "mock": {
+      "default_model": "showcase-v1",
+      "available_models": [
+        "showcase-v1"
+      ],
+      "aliases": {
+        "default": "showcase-v1"
+      }
+    },
+    "agy": {
+      "default_model": "default",
+      "available_models": [
+        "default"
+      ],
+      "aliases": {}
+    }
+  }
+}

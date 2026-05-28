@@ -1,0 +1,15 @@
+{
+  "alerts": [
+    {
+      "category": "M&A",
+      "source": "Bloomberg",
+      "summary": "Tech giant acquires key CRM competitor."
+    },
+    {
+      "category": "Market",
+      "source": "Reuters",
+      "summary": "New federal privacy guidelines introduced for healthcare AI."
+    }
+  ],
+  "recommended_action": "Schedule a review of our HIPAA triage pipeline to align with the new privacy guidelines."
+}

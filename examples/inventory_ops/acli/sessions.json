@@ -1,0 +1,26 @@
+{
+  "matter_id": "inventory-ops-demo",
+  "workspace": ".",
+  "channel": {
+    "name": "inventory-ops",
+    "room_id": ""
+  },
+  "agents": {
+    "mock": {
+      "tool": "mock",
+      "rc_username": "mock",
+      "active_session_id": "",
+      "current_model": "",
+      "status": "idle",
+      "last_routed_at": null
+    },
+    "agy": {
+      "tool": "agy",
+      "rc_username": "agy",
+      "active_session_id": "",
+      "current_model": "",
+      "status": "idle",
+      "last_routed_at": null
+    }
+  }
+}

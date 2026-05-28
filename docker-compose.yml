@@ -1,0 +1,131 @@
+services:
+  rocketchat:
+    image: ${IMAGE:-registry.rocket.chat/rocketchat/rocket.chat}:${RELEASE:-8.0.1}
+    restart: always
+    labels:
+      prometheus.io/scrape: "true"
+      prometheus.io/port: ${METRICS_PORT:-65192}
+    environment:
+      ROOT_URL: ${ROOT_URL:-http://localhost:65191}
+      PORT: ${PORT:-65191}
+      DEPLOY_METHOD: docker
+      DEPLOY_PLATFORM: compose
+      LICENSE_DEBUG: true
+      OVERWRITE_SETTING_Prometheus_Enabled: true
+      OVERWRITE_SETTING_Prometheus_Port: "${METRICS_PORT:-65192}"
+      OVERWRITE_SETTING_Site_Url: "${ROOT_URL:-http://localhost:65191}"
+      MONGO_URL: mongodb://mongodb:27017/rocketchat?replicaSet=rs0
+      TRANSPORTER: nats://nats:4222
+      ADMIN_USERNAME: ${RC_ADMIN_USER:-admin}
+      ADMIN_PASS: ${RC_ADMIN_PASS:-change-me-before-use}
+      ADMIN_EMAIL: ${RC_ADMIN_EMAIL:-admin@example.com}
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    command: >
+      sh -c '
+      echo "waiting for mongodb";
+      for i in $$(seq 1 60); do
+        if nc -z mongodb 27017 >/dev/null 2>&1; then
+          exec node main.js;
+        fi;
+        sleep 5;
+      done;
+      exit 1'
+    ports:
+      - "${HOST_PORT:-65191}:${PORT:-65191}"
+      - "${METRICS_PORT:-65192}:${METRICS_PORT:-65192}"
+
+  nats:
+    image: docker.io/nats:${NATS_VERSION:-2.11-alpine}
+    restart: always
+    command: --http_port 8222
+    ports:
+      - "${NATS_PORT_NUMBER:-65193}:4222"
+
+  mongodb:
+    image: mongo:7.0
+    restart: always
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    healthcheck:
+      test: ["CMD", "mongosh", "mongodb://localhost:27017/?directConnection=true", "--eval", "\"db.adminCommand('ping')\""]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
+    ports:
+      - "${MONGODB_PORT_NUMBER:-65194}:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+  mongodb-init:
+    image: mongo:7.0
+    restart: on-failure
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    command: >
+      sh -c '
+      mongosh "mongodb://mongodb:27017/?directConnection=true" --eval
+      "rs.initiate({_id: \"rs0\", members: [{ _id: 0, host: \"mongodb:27017\" }]})" || true'
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    restart: always
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+    volumes:
+      - ./infra/monitoring/prometheus:/etc/prometheus:ro
+    ports:
+      - "${PROMETHEUS_PORT:-65195}:9090"
+
+  loki:
+    image: grafana/loki:3.0.0
+    restart: always
+    command:
+      - -config.file=/etc/loki/config.yaml
+    volumes:
+      - ./infra/monitoring/loki:/etc/loki:ro
+    ports:
+      - "${LOKI_PORT:-65196}:3100"
+
+  grafana:
+    image: grafana/grafana:11.1.0
+    restart: always
+    depends_on:
+      - prometheus
+      - loki
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ./infra/monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - ./infra/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+    ports:
+      - "${GRAFANA_PORT:-65197}:3000"
+
+  acli-daemon:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - rocketchat
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      ACLI_MATTERS_FILE: ${ACLI_MATTERS_FILE:-examples/matters.example.json}
+      ACLI_DEFAULT_AGENT: ${ACLI_DEFAULT_AGENT:-agy}
+      ACLI_RC_URL: ${ACLI_RC_URL:-http://rocketchat:65191}
+      ACLI_RC_USER: ${ACLI_RC_USER:-clawd-bot}
+      ACLI_RC_PASS: ${ACLI_RC_PASS:-}
+      ACLI_AGY_CONTROL_DIR: ${ACLI_AGY_CONTROL_DIR:-}
+      GEMINI_CONFIG_DIR: ${GEMINI_CONFIG_DIR:-}
+    command: ["--demo-all"]
+    profiles: ["demo"]
+
+volumes:
+  mongodb_data: {}

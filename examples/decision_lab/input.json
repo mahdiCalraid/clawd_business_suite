@@ -1,0 +1,16 @@
+{
+  "status": "Infeasible",
+  "constraints": [
+    {
+      "name": "Developer Hours",
+      "limit": "120 hrs/week",
+      "projected": "145 hrs/week"
+    },
+    {
+      "name": "Server Cost",
+      "limit": "$2,000/month",
+      "projected": "$1,850/month"
+    }
+  ],
+  "recommendation": "Offload non-critical task review processes to the mock pipelines to bring dev hours under the 120 hr limit."
+}

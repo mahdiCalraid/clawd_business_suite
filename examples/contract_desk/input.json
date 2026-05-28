@@ -1,0 +1,12 @@
+{
+  "contract_type": "Software Services Agreement",
+  "parties": "Acme Corp & CloudSystems LLC",
+  "critical_clauses": [
+    "Section 4.1: Net-30 payment terms.",
+    "Section 9.2: Mutual NDA with 3-year survival."
+  ],
+  "risk_assessment": [
+    "Section 11.4: Unlimited liability for service interruptions. (High Risk)",
+    "Section 14.1: Autorenewal clause with 90-day notice. (Medium Risk)"
+  ]
+}

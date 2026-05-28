@@ -1,0 +1,16 @@
+{
+  "total_skus": 1420,
+  "status": "Warning",
+  "stockouts": [
+    {
+      "sku": "SKU-99042",
+      "stock": 2,
+      "min_required": 15
+    },
+    {
+      "sku": "SKU-10488",
+      "stock": 0,
+      "min_required": 8
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "query": "What are our compliance obligations for HIPAA data encryption?",
+  "answer": "All HIPAA-regulated electronic protected health information (ePHI) must be encrypted at rest and in transit using AES-256 standard encryption keys.",
+  "search_results": [
+    {
+      "source": "HIPAA-Compliance-Guide.pdf",
+      "snippet": "AES-256 is the required standard for ePHI data protection at rest."
+    },
+    {
+      "source": "Org-Security-Policy.docx",
+      "snippet": "All databases holding patient identifiers must enforce SSL/TLS for transit."
+    }
+  ]
+}

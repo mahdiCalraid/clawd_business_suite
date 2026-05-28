@@ -1,0 +1,25 @@
+{
+  "matter_id": "knowledge-desk-demo",
+  "workspace": ".",
+  "channel": {
+    "name": "knowledge-desk",
+    "room_id": ""
+  },
+  "default_agent": "agy",
+  "default_responder": "agy",
+  "active_agents": [
+    "mock",
+    "agy",
+    "codex",
+    "claude",
+    "gemini"
+  ],
+  "allowed_read_dirs": [
+    "."
+  ],
+  "allowed_write_dirs": [
+    "."
+  ],
+  "local_conventions": {},
+  "workflow_name": "knowledge_desk"
+}

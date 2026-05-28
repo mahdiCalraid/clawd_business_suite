@@ -1,0 +1,25 @@
+{
+  "matter_id": "decision-lab-demo",
+  "workspace": ".",
+  "channel": {
+    "name": "decision-lab",
+    "room_id": ""
+  },
+  "default_agent": "agy",
+  "default_responder": "agy",
+  "active_agents": [
+    "mock",
+    "agy",
+    "codex",
+    "claude",
+    "gemini"
+  ],
+  "allowed_read_dirs": [
+    "."
+  ],
+  "allowed_write_dirs": [
+    "."
+  ],
+  "local_conventions": {},
+  "workflow_name": "decision_lab"
+}

@@ -1,0 +1,97 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+credentials.json
+service-account.json
+firebase-adminsdk*.json
+client_secret*.json
+token.json
+scripts/rc_config.json
+
+# Data and Logs
+data/
+real_data/
+private_data/
+raw_data/
+processed_data/
+exports/
+downloads/
+uploads/
+media/
+logs/
+usage_logs/
+analytics/
+telemetry/
+agent_memory/
+memory_store/
+session_history/
+chat_history/
+conversation_logs/
+run_history/
+task_history/
+daemon/rc/rocket_chat_credentials.json
+
+# Common data files that must be intentionally reviewed before inclusion
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.parquet
+*.feather
+*.avro
+*.db
+*.sqlite
+*.sqlite3
+*.pkl
+*.pickle
+*.jsonl
+*.log
+
+# Node / React
+node_modules/
+dist/
+build/
+.next/
+.vite/
+
+# Django
+staticfiles/
+local_settings.py
+
+# Docker volume mounts
+mongodb_data/
+prometheus_data/
+grafana_data/
+loki_data/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Model / cache files
+models/
+checkpoints/
+.cache/

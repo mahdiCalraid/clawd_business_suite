@@ -1,0 +1,58 @@
+{
+  "matters": [
+    {
+      "matter_id": "executive-assistant-demo",
+      "workflow_name": "executive_assistant",
+      "channel_name": "executive-assistant",
+      "path": "examples/executive_assistant",
+      "instruction": "@agy review my email alerts, flag calendar conflicts, and prepare follow-up drafts.",
+      "default_agent": "agy",
+      "default_responder": "agy"
+    },
+    {
+      "matter_id": "contract-desk-demo",
+      "workflow_name": "contract_desk",
+      "channel_name": "contract-desk",
+      "path": "examples/contract_desk",
+      "instruction": "@agy perform a first-pass review of the uploaded contract, highlight key liabilities, and flag missing clauses.",
+      "default_agent": "agy",
+      "default_responder": "agy"
+    },
+    {
+      "matter_id": "inventory-ops-demo",
+      "workflow_name": "inventory_ops",
+      "channel_name": "inventory-ops",
+      "path": "examples/inventory_ops",
+      "instruction": "@agy review the warehouse stock level files, identify discrepancies, and recommend reorder points.",
+      "default_agent": "agy",
+      "default_responder": "agy"
+    },
+    {
+      "matter_id": "knowledge-desk-demo",
+      "workflow_name": "knowledge_desk",
+      "channel_name": "knowledge-desk",
+      "path": "examples/knowledge_desk",
+      "instruction": "@agy search all documents and folders, resolve this research query, and provide precise citations.",
+      "default_agent": "agy",
+      "default_responder": "agy"
+    },
+    {
+      "matter_id": "signal-watch-demo",
+      "workflow_name": "signal_watch",
+      "channel_name": "signal-watch",
+      "instruction": "@agy scan raw competitor and market news alerts, filter high-priority opportunities, and compile an early-warning feed.",
+      "path": "examples/signal_watch",
+      "default_agent": "agy",
+      "default_responder": "agy"
+    },
+    {
+      "matter_id": "decision-lab-demo",
+      "workflow_name": "decision_lab",
+      "channel_name": "decision-lab",
+      "instruction": "@agy analyze the finance constraints, deadlines, and project milestones across multiple files, and render a complete budget projection.",
+      "path": "examples/decision_lab",
+      "default_agent": "agy",
+      "default_responder": "agy"
+    }
+  ]
+}
