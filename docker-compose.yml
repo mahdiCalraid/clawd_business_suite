@@ -14,6 +14,10 @@ services:
       OVERWRITE_SETTING_Prometheus_Enabled: true
       OVERWRITE_SETTING_Prometheus_Port: "${METRICS_PORT:-65192}"
       OVERWRITE_SETTING_Site_Url: "${ROOT_URL:-http://localhost:65191}"
+      OVERWRITE_SETTING_Show_Setup_Wizard: "completed"
+      OVERWRITE_SETTING_Cloud_Service_Agree_PrivacyTerms: "true"
+      OVERWRITE_SETTING_Accounts_EmailVerification: "false"
+      OVERWRITE_SETTING_Accounts_RegistrationForm: "Disabled"
       MONGO_URL: mongodb://mongodb:27017/rocketchat?replicaSet=rs0
       TRANSPORTER: nats://nats:4222
       ADMIN_USERNAME: ${RC_ADMIN_USER:-admin}
