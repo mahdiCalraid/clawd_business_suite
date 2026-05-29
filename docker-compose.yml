@@ -19,7 +19,6 @@ services:
       OVERWRITE_SETTING_Accounts_EmailVerification: "false"
       OVERWRITE_SETTING_Accounts_RegistrationForm: "Disabled"
       MONGO_URL: mongodb://mongodb:27017/rocketchat?replicaSet=rs0
-      TRANSPORTER: nats://nats:4222
       ADMIN_USERNAME: ${RC_ADMIN_USER:-admin}
       ADMIN_PASS: ${RC_ADMIN_PASS:-change-me-before-use}
       ADMIN_EMAIL: ${RC_ADMIN_EMAIL:-admin@example.com}

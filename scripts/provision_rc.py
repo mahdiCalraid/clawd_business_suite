@@ -8,6 +8,7 @@ Safe and idempotent to re-run.
 import argparse
 import json
 import os
+import subprocess
 import sys
 import urllib.request
 import urllib.error
@@ -95,6 +96,44 @@ def invite(url, tok, uid, room_id, user_id):
     else:
         print(f"  ℹ️  Invite bot status: {r.get('error', 'already in room')}")
 
+
+def update_setting(url, tok, uid, key, value):
+    r = _api(url, "POST", f"settings/{key}", {"value": value}, tok, uid)
+    if not r.get("success"):
+        raise RuntimeError(f"Failed to set {key}: {r.get('error', r)}")
+    print(f"  ✅ Set workspace setting {key}={value!r}")
+
+
+def finalize_demo_workspace(project_root: Path):
+    """
+    Rocket.Chat 8 leaves self-managed workspaces in setup-wizard state unless
+    cloud registration is completed. For this public localhost demo, seed local
+    placeholder cloud fields directly in Mongo so the wizard stays completed.
+    """
+    mongo_js = """
+db.rocketchat_settings.updateOne({_id:"Cloud_Workspace_Client_Id"},{$set:{value:"clawd-demo-local"}});
+db.rocketchat_settings.updateOne({_id:"Cloud_Workspace_Client_Secret"},{$set:{value:"clawd-demo-local-secret"}});
+db.rocketchat_settings.updateOne({_id:"Cloud_Workspace_Name"},{$set:{value:"Clawd Business Suite Demo"}});
+db.rocketchat_settings.updateOne({_id:"Accounts_RegistrationForm"},{$set:{value:"Disabled"}});
+db.rocketchat_settings.updateOne({_id:"Accounts_EmailVerification"},{$set:{value:false}});
+db.rocketchat_settings.updateOne({_id:"Show_Setup_Wizard"},{$set:{value:"completed"}});
+db.rocketchat_settings.updateOne({_id:"Deployment_FingerPrint_Verified"},{$set:{value:true}});
+"""
+    cmd = [
+        "docker",
+        "compose",
+        "exec",
+        "-T",
+        "mongodb",
+        "mongosh",
+        "mongodb://localhost:27017/rocketchat?directConnection=true",
+        "--quiet",
+        "--eval",
+        mongo_js,
+    ]
+    subprocess.run(cmd, cwd=project_root, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    print("  ✅ Finalized demo workspace bootstrap in MongoDB")
+
 def main():
     parser = argparse.ArgumentParser(description="Provision Rocket.Chat bot and channels.")
     parser.add_argument("--url", required=True, help="Rocket.Chat URL")
@@ -171,6 +210,16 @@ def main():
         print(f"  ✅ Saved bot credentials for local runs to {local_creds_file}")
     except Exception as e:
         print(f"  ⚠️  Failed to save local bot credentials file: {e}")
+
+    # 6. Finish the demo workspace state so fresh installs land in chat, not the
+    # Rocket.Chat setup wizard / cloud registration flow.
+    update_setting(args.url, admin_tok, admin_uid, "Accounts_EmailVerification", False)
+    update_setting(args.url, admin_tok, admin_uid, "Accounts_RegistrationForm", "Disabled")
+    update_setting(args.url, admin_tok, admin_uid, "Show_Setup_Wizard", "completed")
+    try:
+        finalize_demo_workspace(project_root)
+    except Exception as e:
+        print(f"  ⚠️  Failed to persist completed setup wizard state across restart: {e}")
 
     print("\n[Provision] COMPLETE!\n")
 

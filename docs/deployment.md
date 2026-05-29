@@ -53,7 +53,7 @@ To test the live public polling path:
    - `#knowledge-desk`
    - `#signal-watch`
    - `#decision-lab`
-   The provisioner also automatically invites the bot and persists credentials for subsequent runs.
+   The provisioner also automatically invites the bot, persists credentials for subsequent runs, completes the Rocket.Chat setup wizard, and disables public self-registration so the demo opens directly into chat.
 5. Run `python daemon/main.py --listen-room executive-assistant --listen-once`.
 6. Remove local credentials with `python daemon/main.py --clear-rc-credentials` when the test is complete.
 
