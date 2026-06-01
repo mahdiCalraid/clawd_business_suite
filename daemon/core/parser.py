@@ -7,6 +7,8 @@ from typing import Dict, Optional, Tuple
 
 AGENT_ALIASES: Dict[str, str] = {
     "mock": "mock",
+    "agy": "agy",
+    "antigravity": "agy",
     "codex": "codex",
     "claude": "claude",
     "gemini": "gemini",
@@ -31,4 +33,3 @@ def parse_message(text: str) -> Tuple[Optional[str], str]:
         return None, (text or "").strip()
     instruction = _MENTION_RE.sub("", text or "").strip()
     return agent, instruction
-

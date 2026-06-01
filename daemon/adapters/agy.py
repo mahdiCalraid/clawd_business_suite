@@ -63,7 +63,7 @@ def _default_control_workspace() -> Path:
     env_val = os.environ.get("ACLI_AGY_CONTROL_DIR", "")
     if env_val:
         return Path(env_val).expanduser()
-    return Path.home() / ".config" / "clawd_business_suite" / "agy_control"
+    return Path(__file__).resolve().parents[2] / ".acli_agy_control"
 
 
 class AgyAdapter(AgentAdapter):
@@ -293,7 +293,8 @@ class AgyAdapter(AgentAdapter):
         return lines
 
     def _select_model_via_ui(self, model_label: str) -> None:
-        if not model_label:
+        target_model = (model_label or "").strip()
+        if not target_model or target_model.lower() == "default":
             return
 
         session_name = f"acli_agy_model_{int(time.time() * 1000)}"
@@ -355,12 +356,12 @@ class AgyAdapter(AgentAdapter):
                 labels.append(normalized)
                 if "(current)" in line:
                     current_index = idx
-                if normalized == model_label:
+                if normalized == target_model:
                     target_index = idx
 
             if target_index < 0:
                 raise RuntimeError(
-                    f"AGY model '{model_label}' not found in selector: {labels}"
+                    f"AGY model '{target_model}' not found in selector: {labels}"
                 )
 
             diff = target_index - current_index
@@ -379,15 +380,15 @@ class AgyAdapter(AgentAdapter):
             for _ in range(40):
                 captured = self._tmux_capture(session_name)
                 if (
-                    f"Model set to {model_label}" in captured
-                    or captured.rstrip().endswith(model_label)
+                    f"Model set to {target_model}" in captured
+                    or captured.rstrip().endswith(target_model)
                 ):
                     confirmed = True
                     break
                 time.sleep(0.25)
             if not confirmed:
                 raise RuntimeError(
-                    f"AGY did not confirm model switch to '{model_label}'"
+                    f"AGY did not confirm model switch to '{target_model}'"
                 )
         finally:
             subprocess.run(
@@ -418,7 +419,7 @@ class AgyAdapter(AgentAdapter):
                 cmd = self.agy_cmd + [
                     "--log-file",
                     log_file,
-                    "--dangerously-skip-permissions",
+                    "--sandbox",
                     "--print-timeout",
                     f"{timeout}s",
                 ]

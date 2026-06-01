@@ -127,7 +127,7 @@ services:
       ACLI_RC_PASS: ${ACLI_RC_PASS:-}
       ACLI_AGY_CONTROL_DIR: ${ACLI_AGY_CONTROL_DIR:-}
       GEMINI_CONFIG_DIR: ${GEMINI_CONFIG_DIR:-}
-    command: ["--demo-all"]
+    command: ["--listen-all"]
     profiles: ["demo"]
 
 volumes:

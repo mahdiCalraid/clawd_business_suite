@@ -52,6 +52,9 @@ conversation_logs/
 run_history/
 task_history/
 daemon/rc/rocket_chat_credentials.json
+.clawd_business_suite_daemon.pid
+.acli_agy_control/
+**/acli/agy_sessions/
 
 # Common data files that must be intentionally reviewed before inclusion
 *.csv

@@ -7,7 +7,7 @@ This document covers the public showcase deployment shape. It is intentionally g
 Start the infra stack:
 
 ```bash
-docker compose up -d rocketchat mongodb mongodb-init nats prometheus loki grafana
+./install.sh
 ```
 
 Run the demos:
@@ -16,13 +16,15 @@ Run the demos:
 python daemon/main.py --demo-all
 ```
 
+`install.sh` creates `.env` automatically from `.env.example`, generates local Rocket.Chat secrets if placeholders are still present, and warns if no Gemini API key is configured for AGY.
+
 Run the demo container profile:
 
 ```bash
 docker compose --profile demo up acli-daemon
 ```
 
-The demo container profile is for file-backed rendering by default. For live room polling, configure credentials locally and run the Python daemon directly so secrets stay outside the repo.
+The demo container profile is for file-backed rendering by default. For live room polling, configure credentials locally and run the Python daemon directly so secrets stay outside the repo. The Python daemon loads the repo `.env` automatically, including `GEMINI_API_KEY` or `GOOGLE_API_KEY` if you choose API-key auth for AGY.
 
 ## Reverse Proxy Guidance
 

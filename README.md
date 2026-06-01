@@ -49,11 +49,15 @@ This is intentional. The repo is a showcase of architecture and execution qualit
 
 ## Quick Start
 
-Install Python dependencies:
+Create local config and boot the stack:
 
 ```bash
-pip install -r requirements.txt
+./install.sh
 ```
+
+`install.sh` creates a local `.env` from `.env.example`, generates local Rocket.Chat passwords if the placeholders are still present, provisions the default channels, and saves bot credentials outside the repo for later live-room runs.
+
+To enable real AGY responses, add either `GEMINI_API_KEY=` or `GOOGLE_API_KEY=` to your local `.env`. Without a Gemini key, the showcase falls back to the mock adapter.
 
 Run the file-backed demos:
 
@@ -73,8 +77,7 @@ Run the optional demo container profile:
 docker compose --profile demo up acli-daemon
 ```
 
-`.env` is optional for the demo profile. If you want to override defaults, copy `.env.example` to `.env` first.
-The placeholder `ACLI_RC_PASS=change-me` in `.env.example` is intentionally not valid. Use `--configure-rc` or set real env vars only for local live-chat testing.
+`.env` stays local and is already ignored by Git. The daemon loads it automatically, so you do not need to `source` it manually before running `python daemon/main.py`.
 
 ## Rocket.Chat Credentials
 

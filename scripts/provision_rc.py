@@ -14,6 +14,12 @@ import urllib.request
 import urllib.error
 from pathlib import Path
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from daemon.env import load_repo_env
+
 DEFAULT_CHANNELS = [
     "executive-assistant",
     "contract-desk",
@@ -116,8 +122,12 @@ db.rocketchat_settings.updateOne({_id:"Cloud_Workspace_Client_Secret"},{$set:{va
 db.rocketchat_settings.updateOne({_id:"Cloud_Workspace_Name"},{$set:{value:"Clawd Business Suite Demo"}});
 db.rocketchat_settings.updateOne({_id:"Accounts_RegistrationForm"},{$set:{value:"Disabled"}});
 db.rocketchat_settings.updateOne({_id:"Accounts_EmailVerification"},{$set:{value:false}});
+db.rocketchat_settings.updateOne({_id:"Accounts_TwoFactorAuthentication_Enabled"},{$set:{value:false}});
+db.rocketchat_settings.updateOne({_id:"Accounts_TwoFactorAuthentication_By_Email_Enabled"},{$set:{value:false}});
+db.rocketchat_settings.updateOne({_id:"Accounts_TwoFactorAuthentication_By_TOTP_Enabled"},{$set:{value:false}});
 db.rocketchat_settings.updateOne({_id:"Show_Setup_Wizard"},{$set:{value:"completed"}});
 db.rocketchat_settings.updateOne({_id:"Deployment_FingerPrint_Verified"},{$set:{value:true}});
+db.users.updateMany({},{$unset:{"services.totp":1,"services.email2fa":1,"services.emailCode":1}});
 """
     cmd = [
         "docker",
@@ -135,6 +145,7 @@ db.rocketchat_settings.updateOne({_id:"Deployment_FingerPrint_Verified"},{$set:{
     print("  ✅ Finalized demo workspace bootstrap in MongoDB")
 
 def main():
+    load_repo_env(PROJECT_ROOT)
     parser = argparse.ArgumentParser(description="Provision Rocket.Chat bot and channels.")
     parser.add_argument("--url", required=True, help="Rocket.Chat URL")
     parser.add_argument("--admin-user", required=True, help="Admin username")
@@ -157,7 +168,7 @@ def main():
     )
 
     # 3. Create channels and update matter files
-    project_root = Path(__file__).resolve().parents[1]
+    project_root = PROJECT_ROOT
     channel_ids = {}
 
     for ch_name in DEFAULT_CHANNELS:

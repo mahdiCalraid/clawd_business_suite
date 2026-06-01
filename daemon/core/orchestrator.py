@@ -114,6 +114,15 @@ class Orchestrator:
                 )
             else:
                 raise
+        if not result.get("success") and not str(result.get("response") or "").strip():
+            error = str(result.get("error") or result.get("stderr") or "Unknown agent failure.").strip()
+            if agent_id == "agy" and not (error or "").strip():
+                error = "AGY did not return an error message."
+            result["response"] = (
+                f"Agent @{agent_id} could not complete the request.\n\n"
+                f"Problem: {error}\n\n"
+                "Check that the agent executable is installed and authenticated, and that the required API key or local credentials are available."
+            )
         timestamp = datetime.now(timezone.utc).isoformat()
         event = {
             "timestamp": timestamp,
