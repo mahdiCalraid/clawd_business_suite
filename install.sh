@@ -12,7 +12,7 @@ ENV_EXAMPLE="$REPO_DIR/.env.example"
 PID_FILE="$REPO_DIR/.clawd_business_suite_daemon.pid"
 LOG_FILE="$REPO_DIR/clawd_business_suite_daemon.log"
 TMUX_SESSION="clawd_business_suite_daemon"
-SAMPLE_API_KEYS_FILE="${SAMPLE_API_KEYS_FILE:-/Users/ed/King/sample_api_keys.txt}"
+SAMPLE_API_KEYS_FILE="${SAMPLE_API_KEYS_FILE:-}"
 
 RC_PORT="${HOST_PORT:-65191}"
 RC_URL="http://localhost:${RC_PORT}"

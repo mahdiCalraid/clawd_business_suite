@@ -53,8 +53,13 @@ run_history/
 task_history/
 daemon/rc/rocket_chat_credentials.json
 .clawd_business_suite_daemon.pid
+clawd_business_suite_daemon.log
 .acli_agy_control/
 **/acli/agy_sessions/
+
+# Generated demo runtime output (populated by provisioner and agent runs)
+examples/**/output.md
+examples/**/transcript.json
 
 # Common data files that must be intentionally reviewed before inclusion
 *.csv
