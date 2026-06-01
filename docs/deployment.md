@@ -73,4 +73,4 @@ The public repo still expects a later hardening pass before publishing:
 - Fresh-checkout `docker compose up` validation
 - Secret scanning with `gitleaks` and `trufflehog`
 - Final documentation review
-- Final license and positioning review
+- Final deployment and docs review

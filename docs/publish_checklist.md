@@ -6,7 +6,7 @@ Current publish-gate status for `clawd_business_suite`.
 
 - `[x]` Phase 4 demos run with mocks and no external API keys
 - `[x]` Public docs explain what is private and why
-- `[x]` LICENSE is present and finalized
+- `[x]` AGPL license, trademark notice, and contribution terms are present and finalized
 - `[x]` Fresh git history is preserved in the public repo workspace
 - `[x]` Cold-read review was performed in this build cycle by Claude, AGY, and Codex
 - `[x]` Phase 6 scanners fully clean with `gitleaks` and `trufflehog` recorded

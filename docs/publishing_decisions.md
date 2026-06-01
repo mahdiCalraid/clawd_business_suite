@@ -47,5 +47,7 @@ This ledger records every removal, stub, simplification, or sanitization choice 
 | `docs/publish_checklist.md` | 3 | Added | Explicit launch checklist with current status. | Internal release checklist | Included |
 | `docs/architecture.md` | 3 | Added | Explains the public stack clearly with visual diagrams. | Internal architecture notes | Included |
 | `docs/deployment.md` | 3 | Added | Replaces private proxy/deploy assumptions with generic guidance. | Private deploy runbooks | Included |
-| `LICENSE` | 1 | Included | PolyForm Noncommercial 1.0.0. | License choice | Included |
+| `LICENSE` | 1 | Replaced | AGPL-3.0 for the codebase so the repo is open source while preserving network copyleft. | License choice | Included |
+| `TRADEMARKS.md` | 3 | Added | Reserves brand usage outside the software license. | Separate trademark policy | Included |
+| `CONTRIBUTING.md` | 3 | Added | Defines publish-safe contribution rules and DCO-style sign-off. | Public contribution policy | Included |
 | `install.sh` | 3 | Added | Shell script checking requirements, bootstrap and compose up. | None | Included |

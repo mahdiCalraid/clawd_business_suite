@@ -1,5 +1,7 @@
 # Clawd Business Suite
 
+Copyright (C) 2026 Ed and contributors.
+
 `clawd_business_suite` is a clean-room public showcase of a Rocket.Chat based multi-agent workflow system. It is designed around four priorities, in order:
 
 1. The system must run and demonstrate the intended operator flow.
@@ -46,6 +48,14 @@ flowchart LR
 - Real customer data, personal paths, credentials, and runtime state.
 
 This is intentional. The repo is a showcase of architecture and execution quality, not a raw export of the private production system.
+
+## License
+
+The code in this repository is open source under the GNU Affero General Public License v3.0 in [LICENSE](LICENSE).
+
+That means the repo is available for commercial and non-commercial use, but modified networked deployments must also make their corresponding source available under the same license. If you want to embed, relicense, or run a closed-source hosted version, contact the maintainer for a separate commercial license.
+
+The software license does not grant trademark rights. Product names, logos, and brand assets remain subject to [TRADEMARKS.md](TRADEMARKS.md).
 
 ## Quick Start
 
@@ -133,6 +143,8 @@ The channel narratives and 60-second recording scripts live in [docs/demo_channe
 ## Documentation
 
 - [docs/architecture.md](docs/architecture.md)
+- [CONTRIBUTING.md](CONTRIBUTING.md)
+- [TRADEMARKS.md](TRADEMARKS.md)
 - [docs/deployment.md](docs/deployment.md)
 - [docs/security_and_privacy.md](docs/security_and_privacy.md)
 - [docs/security_scan_results.md](docs/security_scan_results.md)

@@ -8,7 +8,9 @@ This appendix preserves the file-level publishing inventory for the public showc
 | `Dockerfile` | 1 | A | Include | Builds the public daemon container. |
 | `requirements.txt` | 1 | A | Include | Minimal Python dependency set. |
 | `README.md` | 3 | A | Expand | Public positioning, setup, and trust boundaries. |
-| `LICENSE` | 1 | A | Include | PolyForm Noncommercial 1.0.0. |
+| `LICENSE` | 1 | A | Include | GNU AGPL-3.0 license text for the codebase. |
+| `TRADEMARKS.md` | 3 | B | Add | Separate brand and name usage policy. |
+| `CONTRIBUTING.md` | 3 | B | Add | Contribution and sign-off rules. |
 | `install.sh` | 3 | A | Include | LocalTECHNICAL-user shell bootstrap and startup helper. |
 | `infra/deploy.sh` | 3 | A | Include sanitized | Generic startup and health-check helper. |
 | `infra/cleanup_hook.py` | 4 | B | Stub | Replaces private cleanup logic. |
