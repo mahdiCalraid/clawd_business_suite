@@ -146,6 +146,7 @@ The channel narratives and 60-second recording scripts live in [docs/demo_channe
 - [CONTRIBUTING.md](CONTRIBUTING.md)
 - [TRADEMARKS.md](TRADEMARKS.md)
 - [docs/deployment.md](docs/deployment.md)
+- [docs/open_source_introduction.md](docs/open_source_introduction.md)
 - [docs/security_and_privacy.md](docs/security_and_privacy.md)
 - [docs/security_scan_results.md](docs/security_scan_results.md)
 - [docs/publish_checklist.md](docs/publish_checklist.md)
