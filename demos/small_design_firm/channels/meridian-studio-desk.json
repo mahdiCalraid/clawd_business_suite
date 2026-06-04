@@ -1,0 +1,24 @@
+{
+  "channel_name": "meridian-studio-desk",
+  "display_name": "Studio Desk",
+  "description": "Project coordination, brief review, scope drafting, and status tracking for Meridian Creative",
+  "agent_profile": "studio_assistant",
+  "allowed_read_dirs": [
+    "general_files",
+    "policy_files",
+    "workspace_seed"
+  ],
+  "allowed_write_dirs": [
+    "workspace_seed"
+  ],
+  "initial_members": [
+    "visitor.meridian",
+    "manager.meridian"
+  ],
+  "suggested_openers": [
+    "Review the Harlow brief and draft a scope of work with phases, deliverables, and estimated hours.",
+    "Which active projects are at risk this week?",
+    "Summarize what's due in the next 7 days.",
+    "Draft a follow-up email to Northbay Realty about the concept feedback."
+  ]
+}

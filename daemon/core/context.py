@@ -9,7 +9,37 @@ from daemon.readers import load_payload
 
 def build_public_context(matter_dir: str, workflow_name: str, instruction: str) -> str:
     payload = load_payload(matter_dir)
+    
+    # Read agent profile if declared in matter config
+    profile_content = ""
+    try:
+        matter_file = Path(matter_dir) / "acli" / "matter.json"
+        if matter_file.exists():
+            matter_data = json.loads(matter_file.read_text(encoding="utf-8"))
+            profile_name = matter_data.get("agent_profile")
+            if profile_name:
+                # Resolve relative path to agent_profiles/ (either nested in demo/ or locally)
+                candidates = [
+                    Path(matter_dir) / ".." / ".." / "agent_profiles" / f"{profile_name}.md",
+                    Path(matter_dir) / "agent_profiles" / f"{profile_name}.md",
+                ]
+                for candidate in candidates:
+                    if candidate.exists():
+                        profile_content = candidate.read_text(encoding="utf-8")
+                        break
+    except Exception:
+        pass
+
+    system_persona = ""
+    if profile_content:
+        system_persona = (
+            "=== AGENT PROFILE & SYSTEM INSTRUCTIONS ===\n"
+            f"{profile_content.strip()}\n"
+            "===========================================\n\n"
+        )
+
     return (
+        f"{system_persona}"
         "You are the reply agent for a public Rocket.Chat showcase.\n"
         "Respond to the business request directly in plain text.\n"
         "Do not create files.\n"

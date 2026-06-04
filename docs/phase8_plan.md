@@ -121,8 +121,9 @@ Gate checks:
 
 - Confirm no secrets: `gitleaks detect --source . --no-banner --redact`
 - Confirm compile: `python -m compileall daemon`
-- Create GitHub repo (public): `clawd_business_suite`
-- `git remote add origin <url> && git push -u origin main`
+- Public GitHub repo: `https://github.com/mahdiCalraid/clawd_business_suite`
+- SSH remote: `git@github.com:mahdiCalraid/clawd_business_suite.git`
+- `git remote add origin git@github.com:mahdiCalraid/clawd_business_suite.git && git push -u origin master`
 - Add repo description + topics: `rocketchat ai agents acli llm`
 
 ---

@@ -1,0 +1,32 @@
+{
+  "slug": "universal_demo",
+  "display_name": "Apex Corp",
+  "business_type": "general mid-size business",
+  "description": "A general-purpose demo showing how clawd business suite operates inside a real business environment. Covers executive coordination, document drafting, policy lookup, and knowledge management.",
+  "public_hostname": "demo.universal.transition-states.com",
+  "rc_team_name": "Apex Corp Demo",
+  "demo_users": {
+    "visitor": "visitor.apex",
+    "manager": "manager.apex"
+  },
+  "channels": [
+    "apex-executive-desk",
+    "apex-knowledge-desk"
+  ],
+  "agent_profiles": [
+    "executive_assistant",
+    "knowledge_assistant"
+  ],
+  "content_roots": {
+    "general_files": "general_files",
+    "policy_files": "policy_files",
+    "channels": "channels",
+    "workspace_seed": "workspace_seed",
+    "agent_profiles": "agent_profiles"
+  },
+  "wow_flows": [
+    "Summarize this week's priorities from the inbox and draft a Monday briefing",
+    "Find our travel reimbursement policy and draft a response to the team question",
+    "Review the vendor proposal and flag any items that conflict with our procurement policy"
+  ]
+}

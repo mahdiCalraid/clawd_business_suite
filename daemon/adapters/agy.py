@@ -178,8 +178,7 @@ class AgyAdapter(AgentAdapter):
     def _effective_include_directories(kwargs: Dict[str, Any]) -> List[str]:
         return (
             kwargs.get("include_directories")
-            or kwargs.get("allowed_write_dirs")
-            or []
+            or (kwargs.get("allowed_read_dirs") or []) + (kwargs.get("allowed_write_dirs") or [])
         )
 
     def _add_dir_flags(self, matter_dir: str, kwargs: Dict[str, Any]) -> List[str]:

@@ -1,0 +1,21 @@
+{
+  "channel_name": "apex-knowledge-desk",
+  "display_name": "Knowledge Desk",
+  "description": "Policy lookup and document Q&A grounded in Apex Corp internal files",
+  "agent_profile": "knowledge_assistant",
+  "allowed_read_dirs": [
+    "policy_files",
+    "general_files"
+  ],
+  "allowed_write_dirs": [],
+  "initial_members": [
+    "visitor.apex",
+    "manager.apex"
+  ],
+  "suggested_openers": [
+    "What is our policy on travel expense reimbursement?",
+    "Can a Director sign an NDA without legal review?",
+    "What are the competitive bid requirements for a $30,000 vendor contract?",
+    "Does our data residency policy allow backups to be stored in the EU?"
+  ]
+}

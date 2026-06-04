@@ -1,0 +1,18 @@
+{
+  "channel_name": "{{slug}}-primary-desk",
+  "display_name": "Primary Desk",
+  "description": "Main operational channel for {{display_name}}",
+  "agent_profile": "primary_assistant",
+  "allowed_read_dirs": [
+    "general_files",
+    "policy_files",
+    "workspace_seed"
+  ],
+  "allowed_write_dirs": [
+    "workspace_seed"
+  ],
+  "initial_members": [
+    "visitor.{{slug}}",
+    "manager.{{slug}}"
+  ]
+}

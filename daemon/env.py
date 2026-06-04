@@ -23,6 +23,7 @@ def load_repo_env(project_root: Path) -> bool:
         value = value.strip()
         if value and len(value) >= 2 and value[0] == value[-1] and value[0] in {'"', "'"}:
             value = value[1:-1]
-        os.environ[key] = value
+        if key not in os.environ or key.startswith("ACLI_RC_") or key in ("ROOT_URL", "RC_ADMIN_USER", "RC_ADMIN_PASS", "RC_ADMIN_EMAIL"):
+            os.environ[key] = value
         loaded = True
     return loaded

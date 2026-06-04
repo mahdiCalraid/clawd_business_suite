@@ -2,6 +2,10 @@
 
 Current publish-gate status for `clawd_business_suite`.
 
+Public GitHub repository: `https://github.com/mahdiCalraid/clawd_business_suite`
+
+SSH remote: `git@github.com:mahdiCalraid/clawd_business_suite.git`
+
 ## Phase 7 Gate
 
 - `[x]` Phase 4 demos run with mocks and no external API keys

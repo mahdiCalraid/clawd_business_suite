@@ -1,0 +1,32 @@
+{
+  "slug": "small_design_firm",
+  "display_name": "Meridian Creative",
+  "business_type": "small design and branding studio",
+  "description": "A design studio demo showing how clawd business suite supports creative project work: brief reviews, scope drafting, client contracts, and studio operations.",
+  "public_hostname": "demo.design-firm.transition-states.com",
+  "rc_team_name": "Meridian Creative Demo",
+  "demo_users": {
+    "visitor": "visitor.meridian",
+    "manager": "manager.meridian"
+  },
+  "channels": [
+    "meridian-studio-desk",
+    "meridian-contracts-desk"
+  ],
+  "agent_profiles": [
+    "studio_assistant",
+    "contracts_assistant"
+  ],
+  "content_roots": {
+    "general_files": "general_files",
+    "policy_files": "policy_files",
+    "channels": "channels",
+    "workspace_seed": "workspace_seed",
+    "agent_profiles": "agent_profiles"
+  },
+  "wow_flows": [
+    "Review the Harlow client brief and draft a project scope with timeline and deliverables",
+    "Check our contract template and flag any gaps in the Harlow proposal terms",
+    "Summarize active projects and flag any at risk of scope creep"
+  ]
+}

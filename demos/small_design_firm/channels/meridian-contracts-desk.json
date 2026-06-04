@@ -1,0 +1,21 @@
+{
+  "channel_name": "meridian-contracts-desk",
+  "display_name": "Contracts Desk",
+  "description": "Contract review, billing policies, client terms, and scope documentation for Meridian Creative",
+  "agent_profile": "contracts_assistant",
+  "allowed_read_dirs": [
+    "policy_files",
+    "general_files"
+  ],
+  "allowed_write_dirs": [],
+  "initial_members": [
+    "visitor.meridian",
+    "manager.meridian"
+  ],
+  "suggested_openers": [
+    "What is our revision policy and how should it be included in the Harlow contract?",
+    "What are our standard payment terms and billing milestones?",
+    "Does the client own the source files after the project?",
+    "Draft a cover email to send with the Harlow contract proposal."
+  ]
+}

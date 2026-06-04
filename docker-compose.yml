@@ -18,6 +18,8 @@ services:
       OVERWRITE_SETTING_Cloud_Service_Agree_PrivacyTerms: "true"
       OVERWRITE_SETTING_Accounts_EmailVerification: "false"
       OVERWRITE_SETTING_Accounts_RegistrationForm: "Disabled"
+      OVERWRITE_SETTING_Accounts_TwoFactorAuthentication_Enabled: "false"
+      OVERWRITE_SETTING_Accounts_TwoFactorAuthentication_By_Password: "false"
       MONGO_URL: mongodb://mongodb:27017/rocketchat?replicaSet=rs0
       ADMIN_USERNAME: ${RC_ADMIN_USER:-admin}
       ADMIN_PASS: ${RC_ADMIN_PASS:-change-me-before-use}

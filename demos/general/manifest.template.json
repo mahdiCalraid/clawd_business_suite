@@ -1,0 +1,32 @@
+{
+  "slug": "{{slug}}",
+  "display_name": "{{display_name}}",
+  "business_type": "{{business_type}}",
+  "description": "{{description}}",
+  "public_hostname": "demo.{{slug_dashes}}.transition-states.com",
+  "rc_team_name": "{{display_name}}",
+  "demo_users": {
+    "visitor": "visitor.{{slug}}",
+    "manager": "manager.{{slug}}"
+  },
+  "channels": [
+    "{{slug}}-primary-desk",
+    "{{slug}}-knowledge-desk"
+  ],
+  "agent_profiles": [
+    "primary_assistant",
+    "knowledge_assistant"
+  ],
+  "content_roots": {
+    "general_files": "general_files",
+    "policy_files": "policy_files",
+    "channels": "channels",
+    "workspace_seed": "workspace_seed",
+    "agent_profiles": "agent_profiles"
+  },
+  "wow_flows": [
+    "{{wow_flow_1}}",
+    "{{wow_flow_2}}",
+    "{{wow_flow_3}}"
+  ]
+}

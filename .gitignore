@@ -60,6 +60,9 @@ clawd_business_suite_daemon.log
 # Generated demo runtime output (populated by provisioner and agent runs)
 examples/**/output.md
 examples/**/transcript.json
+demos/**/channels/**/acli/
+demos/**/channels/**/output.md
+demos/**/channels/**/transcript.json
 
 # Common data files that must be intentionally reviewed before inclusion
 *.csv

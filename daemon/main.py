@@ -72,6 +72,36 @@ def _ensure_matters(entries: Iterable[dict], root: Path) -> list[dict]:
 def _load_runtime(registry_path: Path) -> tuple[list[dict], MatterResolver]:
     root = _project_root()
     entries = _ensure_matters(_load_registry(registry_path), root)
+    
+    # Dynamically scan demos/ for mapped channels/matters
+    demo_root = root / "demos"
+    if demo_root.exists():
+        for matter_file in sorted(demo_root.glob("**/acli/matter.json")):
+            matter_dir = matter_file.parents[1]
+            try:
+                state = MatterState(str(matter_dir))
+                matter_data = state.load_matter()
+                channel_name = matter_data.get("channel", {}).get("name", "")
+                workflow_name = matter_data.get("workflow_name", "")
+                if not channel_name:
+                    continue
+                # Construct dynamic matter entry
+                entry = {
+                    "matter_id": matter_data.get("matter_id", matter_dir.name),
+                    "workflow_name": workflow_name or channel_name,
+                    "channel_name": channel_name,
+                    "path": str(matter_dir.relative_to(root)),
+                    "abs_path": str(matter_dir),
+                    "instruction": "Listen for messages and reply.",
+                    "default_agent": matter_data.get("default_agent", "mock"),
+                    "default_responder": matter_data.get("default_responder", "mock"),
+                }
+                # Check if this channel name is already registered to avoid duplicates
+                if not any(e["channel_name"] == channel_name for e in entries):
+                    entries.append(entry)
+            except Exception as e:
+                log.warning("Failed to load demo matter at %s: %s", matter_file, e)
+
     resolver = MatterResolver()
     for entry in entries:
         resolver.register(entry["abs_path"])
@@ -84,7 +114,7 @@ def _route_preview(matter_dir: str, message_text: str) -> tuple[str, str, str]:
     settings = state.load_settings()
     agent_id, instruction = parse_message(message_text)
     if not agent_id:
-        agent_id = str(matter.get("default_responder") or matter.get("default_agent") or "mock")
+        agent_id = os.environ.get("ACLI_DEFAULT_AGENT") or str(matter.get("default_responder") or matter.get("default_agent") or "mock")
     instruction = instruction or "Review the latest request and respond with the public showcase workflow."
     model = get_default_model(agent_id, settings)
     return agent_id, instruction, model
@@ -236,7 +266,7 @@ def run_demo(registry_path: Path, demo_name: str | None = None) -> int:
             entry["abs_path"],
             workflow_name=entry["workflow_name"],
             instruction=entry["instruction"],
-            agent_id=entry.get("default_agent", os.environ.get("ACLI_DEFAULT_AGENT", "mock")),
+            agent_id=os.environ.get("ACLI_DEFAULT_AGENT") or entry.get("default_agent", "mock"),
         )
         log.info("Rendered %s -> %s", entry["workflow_name"], result["output_path"])
     return 0

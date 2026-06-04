@@ -9,6 +9,10 @@ Copyright (C) 2026 Ed and contributors.
 3. The surface area must stay versatile without becoming hard to understand.
 4. The repo should still sell the product through polished demo channels and documentation.
 
+Public GitHub repository: `https://github.com/mahdiCalraid/clawd_business_suite`
+
+SSH clone URL: `git@github.com:mahdiCalraid/clawd_business_suite.git`
+
 ## Architecture Snapshot
 
 ```mermaid

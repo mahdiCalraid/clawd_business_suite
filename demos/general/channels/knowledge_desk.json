@@ -1,0 +1,15 @@
+{
+  "channel_name": "{{slug}}-knowledge-desk",
+  "display_name": "Knowledge Desk",
+  "description": "Policy lookup and document Q&A for {{display_name}}",
+  "agent_profile": "knowledge_assistant",
+  "allowed_read_dirs": [
+    "policy_files",
+    "general_files"
+  ],
+  "allowed_write_dirs": [],
+  "initial_members": [
+    "visitor.{{slug}}",
+    "manager.{{slug}}"
+  ]
+}

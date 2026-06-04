@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict
@@ -36,7 +37,7 @@ class Orchestrator:
         workflow_name = str(matter.get("workflow_name") or Path(matter_dir).name)
         agent_id, instruction = parse_message(message_text)
         if not agent_id:
-            agent_id = str(matter.get("default_responder") or matter.get("default_agent") or "mock")
+            agent_id = os.environ.get("ACLI_DEFAULT_AGENT") or str(matter.get("default_responder") or matter.get("default_agent") or "mock")
         instruction = instruction or "Review the latest request and respond with the public showcase workflow."
         result = self._execute(
             matter_dir,
@@ -94,6 +95,8 @@ class Orchestrator:
                 model=model,
                 workflow_name=workflow_name,
                 agent_id=agent_id,
+                allowed_read_dirs=matter.get("allowed_read_dirs", []),
+                allowed_write_dirs=matter.get("allowed_write_dirs", []),
             )
         except FileNotFoundError as exc:
             if agent_id == "agy":
@@ -111,6 +114,8 @@ class Orchestrator:
                     model=model,
                     workflow_name=workflow_name,
                     agent_id=agent_id,
+                    allowed_read_dirs=matter.get("allowed_read_dirs", []),
+                    allowed_write_dirs=matter.get("allowed_write_dirs", []),
                 )
             else:
                 raise

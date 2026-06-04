@@ -1,0 +1,24 @@
+{
+  "channel_name": "apex-executive-desk",
+  "display_name": "Executive Desk",
+  "description": "Executive coordination, briefings, drafting, and operational support for Apex Corp",
+  "agent_profile": "executive_assistant",
+  "allowed_read_dirs": [
+    "general_files",
+    "policy_files",
+    "workspace_seed"
+  ],
+  "allowed_write_dirs": [
+    "workspace_seed"
+  ],
+  "initial_members": [
+    "visitor.apex",
+    "manager.apex"
+  ],
+  "suggested_openers": [
+    "What are this week's top priorities and who owns each one?",
+    "Summarize the leadership meeting from May 28.",
+    "Review the CloudStack vendor proposal and flag any concerns.",
+    "Draft a Monday morning briefing for the leadership team."
+  ]
+}
