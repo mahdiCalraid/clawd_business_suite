@@ -20,6 +20,9 @@
   "allowed_write_dirs": [
     "."
   ],
+  "context_files": [
+    "shipment-checklist.md"
+  ],
   "local_conventions": {},
   "workflow_name": "inventory_ops"
 }

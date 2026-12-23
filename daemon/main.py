@@ -261,6 +261,7 @@ def run_demo(registry_path: Path, demo_name: str | None = None) -> int:
     if not selected:
         raise SystemExit(f"No demo found for {demo_name!r}")
 
+    exit_code = 0
     for entry in selected:
         result = orchestrator.run_demo(
             entry["abs_path"],
@@ -268,8 +269,25 @@ def run_demo(registry_path: Path, demo_name: str | None = None) -> int:
             instruction=entry["instruction"],
             agent_id=os.environ.get("ACLI_DEFAULT_AGENT") or entry.get("default_agent", "mock"),
         )
-        log.info("Rendered %s -> %s", entry["workflow_name"], result["output_path"])
-    return 0
+        event = result["routing_event"]
+        if event["adapter_success"]:
+            log.info(
+                "%s: adapter %s reported success (requested %s) -> %s",
+                entry["workflow_name"],
+                event["adapter_agent"],
+                event["requested_agent"],
+                result["output_path"],
+            )
+        else:
+            log.error(
+                "%s: adapter %s reported failure (requested %s) -> %s",
+                entry["workflow_name"],
+                event["adapter_agent"],
+                event["requested_agent"],
+                result["transcript_path"],
+            )
+            exit_code = 1
+    return exit_code
 
 
 def run_room_listener(registry_path: Path, room_name: str, *, listen_once: bool, poll_interval: int) -> int:

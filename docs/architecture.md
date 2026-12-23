@@ -31,9 +31,13 @@ flowchart TD
 
 - The public orchestrator accepts a message, resolves the mapped matter, and routes to the mock adapter.
 - Each matter can declare one `default_responder` for unmentioned room messages; all other agents require an explicit `@mention`.
-- The public context builder only serializes the workflow instruction and sanitized payload.
+- The public context builder serializes the workflow instruction, the sanitized payload, and any operator-selected reference files from that workflow's `context/` directory. Reference files are passed as labeled data in the prompt.
 - The public model catalog uses exact-match aliases only.
 - The public listener now suppresses self-replies using the authenticated Rocket.Chat username returned at login.
+
+## Demo Run Evidence
+
+A routing event records the requested agent, the target after any fallback, the adapter that ran, and its reported success status. This distinguishes AGY falling back to `mock` from a named agent routed to a mock-backed demo alias. The model and session ID are recorded when available. The event also lists any project reference paths included in the prompt. An event describes the adapter result. The latest output and transcript in the workflow directory can be replaced by subsequent runs.
 
 ## Private Boundary
 

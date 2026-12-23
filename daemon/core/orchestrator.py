@@ -6,6 +6,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict
 
+from daemon.readers.context_files import load_context_files
+
 from .context import build_public_context
 from .matter import MatterState
 from .models import get_default_model
@@ -70,6 +72,7 @@ class Orchestrator:
         state = MatterState(matter_dir)
         matter = state.load_matter()
         settings = state.load_settings()
+        requested_agent = agent_id
         if agent_id == "agy":
             from daemon.adapters.agy import _find_agy_binary
             try:
@@ -85,7 +88,10 @@ class Orchestrator:
         if agent_id not in self.adapters:
             raise ValueError(f"Unsupported agent {agent_id!r} in the public showcase.")
         adapter = self.adapters[agent_id]
-        prompt = build_public_context(matter_dir, workflow_name, instruction)
+        context_files = load_context_files(matter_dir, matter.get("context_files", []))
+        prompt = build_public_context(
+            matter_dir, workflow_name, instruction, context_files=context_files,
+        )
         model = get_default_model(agent_id, settings)
         
         try:
@@ -128,11 +134,18 @@ class Orchestrator:
                 f"Problem: {error}\n\n"
                 "Check that the agent executable is installed and authenticated, and that the required API key or local credentials are available."
             )
-        timestamp = datetime.now(timezone.utc).isoformat()
+        session_id = result.get("native_session_id") or result.get("session_id") or ""
         event = {
-            "timestamp": timestamp,
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "source": "demo",
             "workflow_name": workflow_name,
+            "requested_agent": requested_agent,
             "target_agent": agent_id,
+            "adapter_agent": result.get("agent_id") or agent_id,
+            "adapter_success": bool(result.get("success")),
+            "reported_model": result.get("selected_model") or result.get("model") or None,
+            "session_id": session_id or None,
+            "context_files": list(context_files),
             "instruction": instruction,
             "result_summary": result.get("response", "")[:240],
         }
@@ -143,5 +156,11 @@ class Orchestrator:
         output_path.write_text(result.get("response", ""), encoding="utf-8")
         transcript_path = Path(matter_dir) / "transcript.json"
         transcript_path.write_text(json.dumps(result, indent=2), encoding="utf-8")
-        self.registry.register_run(matter_dir, agent_id, {"workflow": workflow_name, "session_id": result.get("session_id", "")})
-        return {"matter": matter, "result": result, "output_path": str(output_path), "transcript_path": str(transcript_path)}
+        self.registry.register_run(matter_dir, agent_id, {"workflow": workflow_name, "session_id": session_id})
+        return {
+            "matter": matter,
+            "result": result,
+            "output_path": str(output_path),
+            "transcript_path": str(transcript_path),
+            "routing_event": event,
+        }
